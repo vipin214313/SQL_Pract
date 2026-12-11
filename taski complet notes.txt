@@ -1,0 +1,647 @@
+===========================task 1 date:29/09/2026===========================================================================
+create database MyDatabase26
+
+create table Ragistration(
+id int,
+name varchar(50),
+email varchar(50),
+phone varchar(50),
+password varchar(50),
+gender varchar(50),
+dob date,
+address varchar(50),
+city varchar(50),
+state varchar(50),
+pincode varchar(50)
+);
+insert into Ragistration values(101,'ram','r@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'shyma','s@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222008');
+insert into Ragistration values(101,'ram','r@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'raju','raj@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'ramesh','ramesh@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'rahul','rahul@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'ram','r@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'retesh','retesh@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'ram','r@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'ramu','ramu@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+insert into Ragistration values(101,'virender','vir@gmal.com','7905489346','789456','male','1997','chaukipur',
+'jaunpur','up','222001');
+
+select * from  Ragistration;
+
+	update Ragistration set phone='8948953607' where id=101;
+-------------------------------------------------Login---------------------------------------------------------
+	create databse Login;
+create table Login(
+id int,
+name varchar(50),
+email varchar(50),
+password varchar(50),
+);
+insert into Login values(101,'vipin','v@gmail.com','123456');
+insert into Login values(102,'vijay','vij@gmail.com','12385656');
+insert into Login values(103,'vinay','vinay@gmail.com','123456');
+insert into Login values(104,'virender','virender@gmail.com','123456');
+insert into Login values(105,'ramesh','ramesh@gmail.com','123456');
+insert into Login values(106,'raju','raj@gmail.com','123456');
+insert into Login values(107,'vipin','v@gmail.com','123456');
+insert into Login values(108,'sid','sid@gmail.com','123456');
+insert into Login values(109,'alok','alok@gmail.com','123456');
+insert into Login values(110,'manju','manju@gmail.com','123456');
+insert into Login values(111,'vi','vi@gmail.com','123456');
+
+select * from Login;
+
+update Login set password='8948953607' where id=101;
+---------------------------------------------------------feedback-----------------------------------
+create database feedback;
+create table feedback(
+id int,
+userId int,
+name varchar(50),
+email varchar(50),
+rating tinyInt,
+message varchar(50),
+);
+insert into feedback values(101,'201','vipin','v@gmail.com','7','ygdgsiufiusb');
+insert into feedback values(102,'202','vijay','vija@gmail.com','5','ygdgsiufiusb');
+insert into feedback values(101,'201','vipul','vipul@gmail.com','10','ygdgsiufiusb');
+insert into feedback values(103,'203','virender','virender@gmail.com','9','ygdgsiufiusb');
+insert into feedback values(104,'204','mahima','mahima@gmail.com','7','ygdgsiufiusb');
+insert into feedback values(105,'205','vipin','v@gmail.com','7','ygdgsiufiusb');
+insert into feedback values(107,'207','vipin','v@gmail.com','7','ygdgsiufiusb');
+insert into feedback values(106,'206','akash','akash@gmail.com','4','ygdgsiufiusb');
+insert into feedback values(108,'208','ramu','ramu@gmail.com','7','ygdgsiufiusb');
+insert into feedback values(109,'209','deepak','deepak@gmail.com','7','ygdgsiufiusb');
+insert into feedback values(110,'210','vipin','v@gmail.com','7','ygdgsiufiusb');
+
+select * from feedback;
+
+update feedback set name='ramaanhuja chari' where id=101;
+
+--------------------------------------------conatct---------------------------------------------
+create databse Contact;
+create table Contact(
+id int,
+name varchar(50),
+email varchar(50),
+phone varchar(50),
+message varchar(50),
+);
+insert into Contact values(101,'vipin','v@gmail.com','789409506','ygdgsiufiusb');
+insert into Contact values(102,'vijay','vij@gmail.com','12385656','gsduvuycuw');
+insert into Contact values(103,'vinay','vinay@gmail.com','123456','ygdgsiuig');
+insert into Contact values(104,'virender','virender@gmail.com','123456','yvudsvcdsc');
+insert into Contact values(105,'ramesh','ramesh@gmail.com','123456','vysddshhvc');
+insert into Contact values(106,'raju','raj@gmail.com','123456','gydgsjcsg');
+insert into Contact values(107,'vipin','v@gmail.com','123456','urgreuf');
+insert into Contact values(108,'sid','sid@gmail.com','123456','kfhugdfhg');
+insert into Contact values(109,'alok','alok@gmail.com','123456','fyuddfgyudk');
+insert into Contact values(110,'manju','manju@gmail.com','123456','gdkshdfjf');
+insert into Contact values(111,'vi','vi@gmail.com','123456','yjtfdywd');
+
+select * from Contact;
+
+update Contact set name='ramaanhuja chari' where id=101;
+
+=================================task 2 date:30/09/2026=================================================================
+ 
+    create database DemoTask2;
+	
+	CREATE TABLE TBL_Registration(
+    RegistrationID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    LastName VARCHAR(50),
+    Gender VARCHAR(10),
+    DateOfBirth DATE,
+    Email VARCHAR(100),
+    MobileNo VARCHAR(15),
+    Address VARCHAR(200),
+    City VARCHAR(50),
+    State VARCHAR(50),
+    Country VARCHAR(50),
+    PinCode VARCHAR(10),
+    Course VARCHAR(50),
+    RegistrationDate DATE,
+    Fees DECIMAL(10,2)
+);
+------------Insert 5 Records----------------------
+INSERT INTO TBL_Registration(
+    RegistrationID,
+    FirstName,
+    LastName,
+    Gender,
+    DateOfBirth,
+    Email,
+    MobileNo,
+    Address,
+    City,
+    State,
+    Country,
+    PinCode,
+    Course,
+    RegistrationDate,
+    Fees
+)
+VALUES
+(1, 'Rahul', 'Sharma', 'Male', '2002-05-10',
+ 'rahul@gmail.com', '9876543210', 'MG Road',
+ 'Lucknow', 'Uttar Pradesh', 'India', '226001',
+ 'C Language', '2026-09-01', 5000.00),
+
+(2, 'Priya', 'Verma', 'Female', '2003-08-15',
+ 'priya@gmail.com', '9876543211', 'Gomti Nagar',
+ 'Lucknow', 'Uttar Pradesh', 'India', '226010',
+ 'Java', '2026-09-02', 7000.00),
+
+(3, 'Amit', 'Singh', 'Male', '2001-11-20',
+ 'amit@gmail.com', '9876543212', 'Aliganj',
+ 'Lucknow', 'Uttar Pradesh', 'India', '226024',
+ 'Python', '2026-09-03', 6500.00),
+
+(4, 'Neha', 'Gupta', 'Female', '2002-02-25',
+ 'neha@gmail.com', '9876543213', 'Indira Nagar',
+ 'Lucknow', 'Uttar Pradesh', 'India', '226016',
+ 'SQL', '2026-09-04', 6000.00),
+
+(5, 'Vikas', 'Yadav', 'Male', '2000-12-05',
+ 'vikas@gmail.com', '9876543214', 'Hazratganj',
+ 'Lucknow', 'Uttar Pradesh', 'India', '226001',
+ 'Web Development', '2026-09-05', 8000.00);
+ 
+  select * from TBL_Registration;
+  ----------------------Delete one particular record---------------------
+  DELETE FROM TBL_Registration WHERE RegistrationID = 5;
+  
+  -------------------------TRUNCATE Command----------------------------
+   TRUNCATE TABLE TBL_Registration;
+   
+   --------------------------DROP Command----------------------------
+    DROP TABLE TBL_Registration;
+	
+----------------------------------ALTER TABLE — ADD Column------------------
+ALTER TABLE TBL_Registration ADD Qualification VARCHAR(100);
+
+------------------------------ALTER TABLE — DROP Column------------------------
+ ALTER TABLE TBL_Registration DROP COLUMN Qualification;
+ 
+
+ ===========================================task3 02/10/2026==============================================
+-----------------------------------create database------------------
+create table TBL_Registration(
+id int,
+Name varchar(50),
+Email varchar(200),
+Profile varchar(max),
+Gender varchar(50),
+Qualification varchar(50),
+City varchar(50),
+Address varchar(200),
+Mobile varchar(30),
+RegData varchar(200),
+);
+
+--------------------------------------create procedure table or insert record-----------------------------
+create procedure InsertRecod1
+@id int,
+@Name varchar(50),
+@Email varchar(200),
+@Profile varchar(max),
+@Gender varchar(50),
+@Qualification varchar(50),
+@City varchar(50),
+@Address varchar(200),
+@Mobile varchar(30),
+@RegData varchar(200)
+as 
+insert into TBl_Ragistration(id,Name, Email,Profile,Gender,Qualification,city,Address,Mobile,RegData)
+values(@id,@Name, @Email,@Profile,@Gender,@Qualification,@city,@Address,@Mobile,@RegData)
+
+-------------------------------------show or select record by procedure------------------------
+create Procedure ShowRecord
+as
+select*from TBl_Ragistration
+
+--------------------------------------delete record by procedure-------------------------
+create procedure DeleteRecord
+@id int
+as
+delete from TBl_Ragistration where Id=@Id
+
+----------------------------------------single data show by procedure--------------------------------
+create procedure   SingleRecordShow
+@id int
+as
+select*from TBl_Ragistration where id=101
+
+-------------------------updated Record in procedure---------------------------
+create procedure UpdatedRecord
+@id int
+as
+update TBL_Registration set Name='Snehal' where id=@id
+
+======================================05/10/2026=============================================
+USE [RealEState]
+GO
+/****** Object:  StoredProcedure [dbo].[RecordInsert]    Script Date: 10/6/2026 11:16:17 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER procedure [dbo].[RecordInsert]
+@id int,
+@name varchar(50),
+@email varchar(50),
+@password varchar(50),
+@phone varchar(30),
+@loctaion varchar(30),
+@experiance varchar(30)
+as 
+insert into BecomeMember(id,name, email, password, phone, loctaion,experiance)
+values(@id,@name, @email, @password, @phone, @loctaion,@experiance)
+
+
+USE [RealEState]
+GO
+/****** Object:  StoredProcedure [dbo].[RecordInsertConatct]    Script Date: 10/6/2026 11:41:33 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER procedure [dbo].[RecordInsertConatct]
+@id int,
+@name varchar(30),
+@email varchar(30),
+@phone varchar(30),
+@message varchar(30)
+as 
+insert into Conatct(id, name, email, phone, message )
+values(@id, @name, @email, @phone, @message )
+
+USE [RealEState]
+GO
+/****** Object:  StoredProcedure [dbo].[RecordInsertLogin]    Script Date: 10/6/2026 11:41:47 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER procedure [dbo].[RecordInsertLogin]
+@id int,
+@email varchar(30),
+@password varchar(30)
+as 
+insert into Login(id, email, password )
+values(@id, @email, @password )
+
+USE [RealEState]
+GO
+/****** Object:  StoredProcedure [dbo].[RecordInsertReview]    Script Date: 10/6/2026 11:42:00 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER procedure [dbo].[RecordInsertReview]
+@id int,
+@name varchar(30),
+@email varchar(30),
+@review varchar(30)
+as 
+insert into Review(id, name, email,  review )
+values(@id, @name, @email,  @review )
+	
+	
+====================================CRUD Task 07/10/2026===========================================
+create database CRUDTask;
+
+create table Tbl_Rgistration(
+Id int,
+Name Varchar(30),
+Eamil varchar(30),
+Address varchar(50),
+Choice varchar(30)
+);
+
+create procedure TBL_RagCRUD
+@Id int,
+@Name Varchar(30),
+@Eamil varchar(30),
+@Address varchar(50),
+@Choice varchar(30)
+as
+begin
+if @Choice='Insert'
+begin
+Insert into Tbl_Rgistration(Id,Name,Eamil,Address)
+values(@Id,@Name,@Eamil,@Address )
+end
+if @Choice='Updated'
+begin
+update Tbl_Rgistration set 
+Name=@Name, Eamil=@Eamil, Address=@Address where id=@id
+end
+if @Choice='Delete'
+begin
+Delete from Tbl_Rgistration where id=@id
+end
+end
+
+create table Tbl_Contact(
+Id int,
+Name Varchar(30),
+Eamil varchar(30),
+Address varchar(50),
+Choice varchar(30)
+);
+
+create procedure TBL_ContactCRUD
+@Id int,
+@Name Varchar(30),
+@Eamil varchar(30),
+@Address varchar(50),
+@Choice varchar(30)
+as
+begin
+if @Choice='Insert'
+begin
+Insert into Tbl_Contact(Id,Name,Eamil,Address)
+values(@Id,@Name,@Eamil,@Address )
+end
+if @Choice='Updated'
+begin
+update Tbl_Contact set 
+Name=@Name, Eamil=@Eamil, Address=@Address where id=@id
+end
+if @Choice='Delete'
+begin
+Delete from Tbl_Contact where id=@id
+end
+end
+
+create table Tbl_Feedback(
+Id int,
+Name Varchar(30),
+Eamil varchar(30),
+Address varchar(50),
+Choice varchar(30)
+);
+
+create procedure TBL_FeedbackCRUD
+@Id int,
+@Name Varchar(30),
+@Eamil varchar(30),
+@Address varchar(50),
+@Choice varchar(30)
+as
+begin
+if @Choice='Insert'
+begin
+Insert into Tbl_Feedback(Id,Name,Eamil,Address)
+values(@Id,@Name,@Eamil,@Address )
+end
+if @Choice='Updated'
+begin
+update Tbl_Feedback set 
+Name=@Name, Eamil=@Eamil, Address=@Address where id=@id
+end
+if @Choice='Delete'
+begin
+Delete from Tbl_Feedback where id=@id
+end
+end
+
+=============================================08/10/2026===================================
+create database Task4CRUD;
+
+use Task4CRUD;
+
+create procedure TbL_AddMember1
+@Id int,
+@Name varchar(50),
+@Mobile varchar(50),
+@Gender varchar(50),
+@Profile varchar(50),
+@City varchar(50),
+@Qualification varchar(50),
+@Address varchar(50),
+@RegData varchar(30),
+@Choice varchar(30)
+as
+begin
+if @Choice='Insert'
+begin
+insert into Tbl_RagMember (Id,Name,Mobile,Gender,Profile, City, Qualification, Address,RegData)
+Values(@Id,@Name,@Mobile,@Gender,@Profile,@City,@Qualification,@Address,@RegData)
+end
+if @Choice='Update'
+begin
+Update Tbl_RagMember set
+Name=@Name, Mobile=@Mobile, Gender=@Gender, Profile=@Profile, City=@City, Qualification=@Qualification, Address=@Address, RegData=@RegData where Id=@Id
+end
+if @Choice='Delete'
+begin
+Delete from Tbl_RagMember where id=@id
+end
+end
+
+execute TbL_AddMember1 @ID=1, @Name='Amit',@Mobile='99999', @Gender='Male', @Profile='a.pdf', @City='Lko', 
+@Qualification='BTech', @Address='Jaunpur', @RegData='88', @Choice='Insert'
+
+execute TbL_AddMember1 @ID=2, @Name='Aman',@Mobile='99999', @Gender='Male', @Profile='a.pdf', @City='Lko', 
+@Qualification='BTech', @Address='Jaunpur', @RegData='88', @Choice='Insert'
+
+execute TbL_AddMember1 @ID=3, @Name='Alok',@Mobile='99999', @Gender='Male', @Profile='a.pdf', @City='Lko', 
+@Qualification='BTech', @Address='Jaunpur', @RegData='88', @Choice='Insert'
+
+execute TbL_AddMember1 @ID=4, @Name='Ajeet',@Mobile='99999', @Gender='Male', @Profile='a.pdf', @City='Lko', 
+@Qualification='BTech', @Address='Jaunpur', @RegData='88', @Choice='Insert'
+
+execute TbL_AddMember1 @ID=5, @Name='vipin',@Mobile='99999', @Gender='Male', @Profile='a.pdf', @City='Lko', 
+@Qualification='BTech', @Address='Jaunpur', @RegData='88', @Choice='Insert'
+
+select * From Tbl_RagMember;
+
+
+execute TbL_AddMember1 @ID=5, @Name='Rahul',@Mobile='9999985266', @Gender='Male', @Profile='c.pdf', @City='kanpur', 
+@Qualification='BTech', @Address='Jaunpur', @RegData='88', @Choice='Update'
+
+execute TbL_AddMember1 @ID=2, @Name='Rahul',@Mobile='9999985266', @Gender='Male', @Profile='c.pdf', @City='kanpur', 
+@Qualification='BTech', @Address='Jaunpur', @RegData='88', @Choice='Delete'
+
+========================================task 5 13/10/2026===================================================
+create database TaskDemoAggregation;
+
+create table Tbl_Calculation(
+id int,
+mbile varchar(50),
+city varchar(50),
+Qualification varchar(50),
+profile varchar(max),
+address varchar(50),
+price money,
+salary money
+);
+
+insert into Tbl_Calculation (id,mbile,city,Qualification,profile,address,price,salary)
+values
+('101','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('102','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','25000'),
+('103','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('104','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('105','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','25000'),
+('106','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','35000'),
+('107','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('108','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('109','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','45000'),
+('110','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('111','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','55000'),
+('112','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('113','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','65000'),
+('114','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('115','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','75000'),
+('116','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','95000'),
+('117','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('118','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('120','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('121','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','45000'),
+('122','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','25000'),
+('123','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('124','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','25000'),
+('125','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000'),
+('126','789522','Lucknow','BTech','a.jpg','chaukipur','50.20','15000');
+
+select * from Tbl_Calculation;
+
+select sum(salary) as sum_salary from Tbl_Calculation;
+
+select max(salary) as max_salary from Tbl_Calculation;
+
+select min(salary) as min_salary from Tbl_Calculation;
+
+select avg(salary) as avg_salary from Tbl_Calculation;
+
+select count(salary) as count_salary from Tbl_Calculation;
+
+select id,mbile,salary from Tbl_Calculation where salary=(select max(salary) from Tbl_Calculation)
+
+select*,sum(salary) over() as total_salary from Tbl_Calculation;
+
+======================================== Task 6 15/10/2026===================================================
+
+create database task6;
+
+CREATE TABLE table1 (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    address VARCHAR(50),
+    mobile VARCHAR(50)
+);
+
+INSERT INTO table1(id, name, address, mobile)
+VALUES
+(101, 'rahul',   'Lucknow', '8526435'),
+(102, 'rajesh',  'Lucknow', '9526435'),
+(103, 'rahul1',  'Lucknow', '8526435'),
+(104, 'rahul2',  'Lucknow', '8526435'),
+(105, 'rahul',   'Lucknow', '8526435'),
+(106, 'rahul',   'Lucknow', '8526435'),
+(107, 'rahul',   'Lucknow', '8526435'),
+(108, 'rahul',   'Lucknow', '8526435'),
+(109, 'rahul',   'Lucknow', '8526435'),
+(110, 'rahul',   'Lucknow', '8526435'),
+(111, 'rahul',   'Lucknow', '8526435'),
+(112, 'rahul',   'Lucknow', '8526435'),
+(113, 'rahul',   'Lucknow', '8526435'),
+(114, 'rahul',   'Lucknow', '8526435'),
+(115, 'rahul',   'Lucknow', '8526435'),
+(116, 'rahul',   'Lucknow', '8526435'),
+(117, 'rahul',   'Lucknow', '8526435'),
+(118, 'rahul',   'Lucknow', '8526435'),
+(119, 'rahul',   'Lucknow', '8526435'),
+(120, 'rahul',   'Lucknow', '8526435');
+
+CREATE TABLE table2 (
+    empid INT PRIMARY KEY,
+    ename VARCHAR(50),
+    id INT,
+    city VARCHAR(50),
+    FOREIGN KEY (id) REFERENCES table1(id)
+);
+
+INSERT INTO table2(empid, ename, id, city)
+VALUES
+(1,  'veera', 101, 'Jaunpur'),
+(2,  'veera', 102, 'Jaunpur'),
+(3,  'veera', 103, 'Jaunpur'),
+(4,  'veera', 104, 'Jaunpur'),
+(5,  'veera', 105, 'Jaunpur'),
+(6,  'veera', 106, 'Jaunpur'),
+(7,  'veera', 107, 'Jaunpur'),
+(8,  'veera', 108, 'Jaunpur'),
+(9,  'veera', 109, 'Jaunpur'),
+(10, 'veera', 110, 'Jaunpur'),
+(11, 'veera', 111, 'Jaunpur'),
+(12, 'veera', 112, 'Jaunpur'),
+(13, 'veera', 113, 'Jaunpur'),
+(14, 'veera', 114, 'Jaunpur'),
+(15, 'veera', 115, 'Jaunpur'),
+(16, 'veera', 116, 'Jaunpur'),
+(17, 'veera', 117, 'Jaunpur'),
+(18, 'veera', 118, 'Jaunpur'),
+(19, 'veera', 119, 'Jaunpur'),
+(20, 'veera', 120, 'Jaunpur');
+
+select *from table1
+go 
+select *from table2;
+
+=========================task 7 21/10/2026===================================
+create database Task7
+
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50)
+);
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    Salary DECIMAL(10,2),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+);
+
+
+INSERT INTO Departments
+VALUES
+(1, 'IT'),
+(2, 'HR'),
+(3, 'Finance');
+
+INSERT INTO Employees
+VALUES
+(101, 'Rahul', 30000, 1),
+(102, 'Priya', 35000, 2),
+(103, 'Amit', 40000, 1),
+(104, 'Neha', 45000, 3);
+
+SELECT
+    Employees.EmployeeID,
+    Employees.EmployeeName,
+    Employees.Salary,
+    Departments.DepartmentName
+FROM Employees
+INNER JOIN Departments
+    ON Employees.DepartmentID = Departments.DepartmentID;
+
+

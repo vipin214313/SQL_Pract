@@ -1,0 +1,994 @@
+   sql server Notes
+ ==================================29/09/2026=============================
+ data : data are facts or rows matterials. when any user input anythings thats remain into raw form.
+ information: the processing od data is called the information.
+ 
+ database: database is the collection of data and information.
+ 
+ sql: stands for structure query language. it is database programming language. 
+ 
+ ------------------------------------------------------------------------------
+ types of sql:-
+ 1- DML(Data Manupulation Lnaguage)( insert, updated , delete)
+ 2- DDL (Data Definition Language) (create, alter, drop, truncate)
+ 3- DQL (Data Query Language) (select)
+ ------------------------------------------------------------------------
+ => create command is used to create a database object.
+ syntax: 
+	create database database_name
+	ex: create database mydemo;
+	
+Table create:
+	syntax for table creattion:
+		create table table_name{
+		
+		col_1 DataType1;
+		col_2 DataType2;
+		.
+		.
+		.
+		}
+	exmaples:
+		create table student{
+		sid int,
+		name varchar(50),
+		mobile varchar(30),
+		}
+=>insert data 
+insert : insert command is used to insert data into database 
+syntax:- 
+		insert into 	Table_name(value1, value2, value3,.....);
+		
+	example: insert into student values(101,'ram','7905483945');
+	
+	shortcut for run:fn+f5
+==> Display Data===
+select: it is used to select of display data from database tables.
+syntax: 
+===> Display all table data
+	select * from table_name
+	
+	examples: select * from student;
+	
+	select*from feedback; table ko select karna
+	
+Display some  specific column data:
+syntax: select col1, col2, col3,... from table_name;
+
+	example: select id,name from student;
+	--------------------------------------------------
+display data of behalf of id with where id=value;
+select * from student where id=102;
+select * from student where id in (102,103,110);
+
+update student set name='vipin' where id=110;
+----------------------------------------------
+update Record:
+-------------------
+update command is used to update record into database.
+syntax: 
+update table_name set col1=value1, col2=value2....where id=value.
+
+examples:
+	update student set mobile='8948953607' where id=102;
+	
+task:
+-------------------------------------
+databaseName========>MyDatabase26
+tablename===>Ragistration, Contact, Feedback, LogIn
+command use: create, insert, select, update
+all table record Insert 10;
+
+=================================================30/09/2026=================================
+ Alter:- alter command is used to modify the structure of database.
+ ==>add columns into database table
+ syntax of alter command:- alter table table_name add column_name data_type;
+ 
+ example: alter table student add email varchar(100)
+ 
+ delete :- it is used to delet data from database table row-wise.
+ syntax: 
+	delete from table_name where id=value;
+	
+	exmaples:-
+			delete from student where id=101;
+			
+crud operation v.imp for interviews=create, retriew or display ,update,delete
+
+-------------------------
+truncate :- it is used to delete whole data from database table.
+
+	syntax of truncate command:-
+		truncate table table_name
+	
+	example: truncate table student;
+------------------
+Drop: is is used to delete any database object like as database or table;
+	syntax of Drop Command: drop table table_name;
+	
+	example: drop table student;
+	
+task2
+-------------------
+===>create databaseName DemoTask2
+===> Create tableName TBL_Registration (coloumn 15 )
+===> using command (insert Record5, Delete, trunctate, drop, alter with add, drop with delete)
+
+=============================================01/10/2026==================================================================
+note: nvarchar=ye hindi ko database me store karta hai
+multiple query
+create with select:-
+	-------------------------
+	syntax create and select
+	-----------------------
+	create table table_name(
+		column_name data_type,
+		.
+		.
+		.
+		column_name data_type,
+	)
+	go
+	select*from table_name
+	
+	example:
+	-------------------------
+	create table TBL_demo(
+	name varchar(50),
+	city varchar(40),
+	mobile varchar(60)
+	)
+	go 
+	select*from TBL_demo;
+	
+	note:varchar(max) is liye use karte hai profile links kar sakte like as .jpeg, pdf etc;
+---------------------------------------------------------------------------------------------------
+syntax alter with add:
+		alter table table_name add column_name data_type
+example:-
+
+		alter table TBL_demo add age varchar(20);
+---------------------
+syntax of alter with add multiple coloumns:-
+alter tabel table_name add column_name data_type,------------;
+
+	examples:
+		alter table TBL_demo add age varchar(20),email varchar(200),gender varchar (30);
+---------------------------------------
+Primaary key= Primaary key constraint uniquely identifies each record in a table .
+Primaary keys must conatain UNIQUE values and cannot conatin null values.
+	
+	syntax of primary key:
+	create tabel table_name(
+	id _columnName data_type primary key not null,
+	column_name data_type,
+	.
+	.
+	.
+	.
+	column_name data_type,
+	) 
+===============================================02/10/2026========================================
+Stored Procedure: 
+
+Record insert store Procedure:
+			syntax:
+			
+			create procedure Procedure_name                                  
+			@Column_Name Data_Type,
+			.
+			.
+			.
+			.
+			@Column_Name Data_Type,
+			as
+			insert into table_name(Column_Name, column_name,column_name,......)
+			values(parameater_name, parameater_name,..........)
+			
+		example:
+		
+			create procedure RecordInsert
+			@Name varchar(50),
+			@Mobile varchar(50),
+			@city varchar(50),
+			@Address varchar(100)
+			as 
+			insert into student(Name,Mobile, City, Address)
+			values(@Name,@Mobile,@City,@Address)
+--------------------------------------------------------------
+Record Dispaly with Procedure:
+
+	syntax: create Procedure Procedure_name
+			as
+			select*from Table_name
+	example:
+			create Procedure ShowRecord
+			as
+			select*from textTable
+	
+ Record Delete  Procedure:
+	syntax: 
+			create procedure Procedure_name
+			column_name data_type
+			as
+			delete from table_name where column_name=parameater_name
+	examples:
+			  
+			
+---------------------------------------------
+single record show procedure:
+	--------------------
+	syuntax:
+			create procedure Procedure_name
+			parameater_name data_type
+			as
+			select*from table_name where column_name=parameater_name
+			
+	example:
+			create procedure   SingleRecordShow
+			@id int
+			as
+			select*from TestName where id=101
+			
+task3
+---------------------------
+create database ====>DemoApp26
+create table ====> TBL_Registration
+
+coloumn name
+1-id
+2-name varchar(50)
+3-email varchar(200)
+4-profile varchar(max)
+5- Gender varchar  (50)
+6- Qualification varchar(50)
+7- City varchar(50)
+8- Address varchar(200)
+9-Mobile varchar(30)
+10. RegData varchar(200)
+---------------------------------
+create tabel and procedure
+1-insertRecord
+2-selectRecord
+3-deleteRecord
+4-SingleShowData
+5-UpdatedRecord
+
+===================================================05/10/2026====================================
+	  
+task : E-real state
+==============================>
+create Table:
+1-TBL_Registration
+2- TBL_Contact
+3-TBL_Login
+4-TBL_Feedback
+5-TBL_Booking
+6.Tbl_Inquiry
+ 
+ Update Record Store Procedure:
+ ---------------------------
+	syntax of UpdateProcedure:
+			
+			create procedure Procedure_name
+			(
+			Parameter_Name Data_Type_name,
+			.
+			.
+			.
+			.
+			.
+			Parameter_Name Data_Type_name,
+			)
+			as
+			begin
+			update Table_name set Column_Name=Parameter_Name.....
+			where Column_Name=ParameterId
+			end
+	example:
+			create procedure UpdatedRecord
+			(
+			@id int,
+			@name varchar(50),
+			@Mobile varchar(50),
+			@Email varchar(200),
+			@Gender varchar(50),
+			@Address varchar(50),
+			@City varchar(50),
+			@Profile varchar(max)
+			)
+			as
+			update StoreProcedure1 set id=@id, name=@name, Mobile=@Mobile, Email=@Email,Gender=@Gender,
+			Address=@Address, City=@City,Profile=@Profile where id=@id
+			
+===================================================06/10/2026=============================================
+Procedure Store Data:
+-----------
+Insert with store procedure
+		syntax:
+				exec Procedure_name 
+				Parameter_Name=Value, Parameter_Name=Value,....etc;
+		
+		example: exec InsertProcedure @Id=2, @Name='Amit', @Email='sd@gmail.com'
+		
+Delete Record with Store Procedure:
+-------------------------
+			syntax:
+					execute Procedure_name Parameter_Name=Value
+					
+			example:
+				execute DeleteRecord @id=3
+				
+==============================================07/10/2026========================================
+delet record:execute DeleteRecord2 @id=1
+
+show single record : execute SingleRecordShow 4
+
+
+Updated Record: 
+			syntax:
+					execute Procedure_name 
+					Parameter_Name=Value,........Parameter_Name=value....etc
+			
+		Example:
+		execute UpdateProcedure 2, 'vishal', 'a@gmail.com'
+		
+-----------------CRUD Operation-------------------------------
+Database Name: ProjectCRUD
+Table name :Tbl_Ragistration
+column name: id int,Name varchar(50), Location varchar(100),Department(50), Profile varchar(max),
+				Choice varchar(50)
+		
+======================CRUD Operation==================
+CRUD Opeartion Perfoem With Store procedure:
+--------------------------------
+			syntax:
+				create procedure Procedure_name
+				Parameter_Name DataType1
+				.
+				.
+				.
+				.
+				Parameter_Name Data_Type
+				as
+				begin
+				if Parameter_Name='Insert'
+				begin
+				insert into Table_name(Column,....,column)
+				value(Parameter_Name........Parameter_Name)
+				end
+				if Parameter_Name
+				begin
+				update Table_name set Column_Name=Parameter_Name..... where
+				column_name=Parameter_Name
+				end
+				if Parameter_Name
+				begin
+				Delete from Table_name where Column_Name=Parameter_Name
+				end
+				
+	example:
+			create procedure DemoCrud
+			@Id int,
+			@Name varchar(50),
+			@Location varchar(100), 
+			@Department varchar(50),
+			@Profile varchar(max),
+			@Choice varchar(50)
+			as
+			begin
+			if @Choice='Insert'
+			begin
+			Insert into Tbl_Ragistration (Id,Name,Location,Department,Profile)
+			values(@Id,@Name,@Location,@Department,@Profile )
+			end
+			if @Choice='Update'
+			begin
+			update Tbl_Ragistration set 
+			Name=@Name, Location=@Location, Department=@Department,  Profile=@Profile where id=@id
+			end
+			if @Choice='Delete'
+			begin
+			Delete from Tbl_Ragistration where Id=@Id
+			end 
+			end
+	---------------
+	task:2
+	---------------------
+	tabel Tbl_Ragistration
+	Table2 TBL_Contact
+	Table3 TBL_Feedback
+	
+=============================================08/10/2026=====================================
+	
+Insert Record with Store Procedure:
+--------------------------------------
+Syntax:
+execute   Procedure_name   Parameter_Name=value............................. @Choice=Insert
+
+Example:
+		execute Procedure_name  @id=6 , Email='v@gmail.com', @Mobile='999999909', @City='Lucknow', @Choice='Insert'
+		
+Record Updated with Store Procedure:
+--------------------------------
+		syntax:
+		execute Procedure_name Parameter_Name=value.............@Choice='Update'
+		
+	Example:
+		execute RecordUpdated @id=2, @Name="Amit" @City='lko', @Branch='CSE' @Choice="Update"
+		
+Delete Record with store Procedure:
+
+		syntax:
+		execute ProcedureName Parameter_Name=value,........... Parameter_Name=value @Choice='Delete' 
+		
+		example:
+		execute DemoProcedure @id=3, @Name="vipin", @Mobile='794946', @city='lko' @Choice='Delete' 
+		
+show Record:
+			select*from Table_name
+			
+ClassTask: TableName: DemoReg
+		=======>Id,Name,Email,Address perform crud operation with store procedure
+		
+-------Task4 TableName===>TBL_AddMember
+==========> id, name, mobile,gender, Profile, City, Qualification, Address, regdate,
+		perform crud operation with store procedure
+
+===========================================12/10/2026==================================================
+
+note:R-DBMS ke kuch topics pad lo beta 
+ How to Backup:-- Process: Right click database=>Tasks=>Generate Script=>Next=>Next>Advanced=>Select Schema Only==>double click Shema Only==>Select Schema and Data=>ok=>tik save as script ans slect loctaion where u want to save files=>ok=>next=>next=>Finish
+ 
+ aab aap notepad ya kahi bhi open kar sakte hai
+ 
+ =============================================13/10/2026==============================================
+ Aggregation Function: Aggregation Function perform a calculation.
+ =>it is used to combine all result in a single unit.
+ There are some Aggregation Function:- 
+	1-SUM()
+	2-MAX()
+	3-MIN()
+	4-AVG()
+	5-COUNT()...
+------------------------------------
+==>database name DemoAggregation
+==>Table name DemoMT1
+
+	syntax:
+		create table DemoMT1(
+		id int,
+		name varchar(50),
+		City varchar(50),
+		Mobile varchar(50),
+		Salary money
+		)
+-----------------------------
+Use of SUM() Function:
+		Syntax:
+				Select SUM(Column_Name) from Table_name
+
+		example:
+				select SUM(Salary) from DemoMT1;
+
+		Syntax:
+		select sum(column_name) as Total_Name from table_name
+		
+		example:
+				select sum(salary) as table_Salary from DemoMT1;
+				
+------------------------------------
+Use of MAX()  Function:
+		syntax:
+			select max(column_name)  as max_name table_name
+				
+		example:
+			select max(salary) as max_salary from DemoMT1
+			
+------------------------------------
+Use of MIN()  Function:
+		syntax:
+			select min(column_name)  as min_name table_name
+				
+		example:
+			select min(salary) as min_salary from DemoMT1
+			
+------------------------------------
+Use of AVG()  Function:
+		syntax:
+			select avg(column_name)  as avg_name table_name
+				
+		example:
+			select avg(salary) as avg_salary from DemoMT1
+			
+------------------------------------
+Use of COUNT()  Function:
+		syntax:
+			select count(column_name)  as count_name table_name
+				
+		example:
+			select count(salary) as count _salary from DemoMT1
+			
+---------------------------------------v.importnat-----------------------
+Q. we find name id,salary use max aggregrate.
+Ans:-
+	syntax: select column_name,.....from Table_name where Column_Name=(select max(salary_columnName) from Table_name)
+	
+example:
+	select id,name, salary from DemoMT1 where salary=(select max(salary) from DemoMt1)
+	
+================================
+Use of Over()===================
+-----------------
+Syntax:
+	select*,sum(column_name) over() as total_salary from Table_name
+	
+example:
+	select*,sum(salary) over() as total_salary from table_name;
+	
+-----------------------------------------------
+Task5:--
+DatabaseName: TaskDemo
+Table Name: TBL_Calculation
+1.Id
+2.Mobile
+3.City
+4.Qualification
+5.Profile
+6.Address
+8.salary
+----------------------------------
+store data minimum 20
+
+=====================================14/10/2026===================================================
+Auto Increment:
+---------------------
+	syntax:
+		create tabel Table_name(
+		column_name  dataType primary key identity(1,1),
+		column_name dataType,
+		.
+		.
+		.
+		.
+		Column_Name dataType,
+		)
+		
+	Example:
+		create tabel DemoMt2(
+		EMId int primary key identity(1,1),
+		name varchar(50),
+		mobile varchar(50),
+		Email varchar(50),
+		)
+-------------------------------------------------
+Foreign Key: Foreign key is a column in  one  table taht refrence the primary key another table.
+
+--------
+example:
+table_Name: emp1
+
+create table emp1(
+empid int primary key identity(1,1),
+employe varchar(50),
+email varchar(200),
+gender varchar(50),
+address varchar(50)
+);
+
+--------------
+Child table for foreign key:
+table_name : emp
+
+create table emp(
+eid int,
+ename varchar(50),
+empid int,
+foreign key(empid) references emp1(empid),
+address varchar(200),
+city varchar(200)
+);
+
+task:6-----------
+tabel: Main:Table1
+-------------------
+table2: Child tabel
+use both table foreign key and store  records
+
+show record both table:-
+syntax:
+	select*from Table_name object_name, secondTable_Name  object_name
+	where object_name.column_name=object_name.column_name
+
+==========================================15/10/2026===================================================				
+Join Operation:
+----------------
+
+Join Operation is SQL Server used to combine data from two or more tables based on a related column.
+
+=> One table stores Employee details and another table stores Department details.
+
+Ex:
+    Table_Name1
+    id, Email, Address
+
+    Table_Name2
+    Id, branch, City
+
+Types of Join in SQL Server:
+----------------------------
+1. Inner Join  => Only matching rows from both tables.
+2. Left Join  => All rows from the left table and matching rows from the right table.
+3. Right Join => All rows from the right table and matching rows from the left table.
+4. Full Outer Join => All rows from both tables where possible.
+5. Cross Join => Every possible combination of rows from both tables.
+6. Self Join => Join a table with itself.
+
+Syntax of Inner Join Operation:-
+-------------------------------------
+(i)
+
+SELECT * FROM First_Table_Name
+INNER JOIN SecondTable_Name
+ON First_Table_Name.Column_Name =
+   SecondTable_Name.Column_Name;
+
+Ex:
+
+SELECT * FROM Student
+INNER JOIN Course
+ON Student.CourseId = CourseId;
+
+
+(ii)
+
+SELECT Object_Name.Column_Name, ........
+FROM Table_Name AS Object_Name
+INNER JOIN SecondTable_Name AS Object_Name
+ON Object_Name.Column_Name =
+   SecondObject_Name.Column_Name;
+   
+  Syntax of Self Join:-
+  --------------------
+  SELECT * FROM Table_Name Object_Name,
+SecondTable_Name Object_Name
+WHERE Object_Name.Column_Name =
+      Object_Name.Column_Name;
+	  
+====================================23/10/2026  online=========================================
+Join Operation:
+---------------------
+Left join Operation:
+==left join :left table all record show
+----------------------------
+	syntax:-
+		select objectName1.ColumnName........ from tablename1 objectName1
+		left join TableName2 objectName2 on 
+		ObjectName1.ColumnName=objectName2.column_name
+
+example:
+-------------
+		select E.EmpId,E.EmpName,D.DeptName from Employee E left join
+		Department D on E.DeptId=D.DeptId;
+		
+Left join Operation:-
+==rigth join :right table all record show
+------------------------
+
+		syntax:-
+		select objectName1.ColumnName........ from tablename1 objectName1
+		right join TableName2 objectName2 on 
+		ObjectName1.ColumnName=objectName2.column_name
+
+example:
+-------------
+		select E.EmpId,E.EmpName,D.DeptId,D.DeptName from Employee E right join
+		Department D on E.DeptId=D.DeptId;
+
+========================================24/10/2026 online========================================
+
+full Join (Full outer join) return all record from both rables.it matches rows where the joining condition is true and returns null when a row has no match in the both rables.
+
+create tabel:
+------
+create table student(
+studentId int,
+studentName varchar(50)
+)
+
+create tabel fees(
+studentId int,
+Amount int
+);
+
+insert into student values
+(1,'rahul'),
+(2,'amit'),
+(3,'priya'),
+(4,'rahul'),
+(5,'raju'),
+(6,'rajesh');
+
+insert into fees values
+(1,5000),
+(2,6000),
+(3,7000),
+(4,8000),
+(5,9000),
+(6,15000);
+
+syntax of full outer join:
+
+	select columnName...... from table full outer join table2 on table1.columnName=table2.columnName
+	
+example:
+	select student.studentId, student.studentName, 
+	fees.Amount from student full outer join fees on
+	student.studentId=fees.studentId;
+
+cross Join Operation:
+-----------------------------
+syntax of cross Join Operation:
+
+	select objectName1.columnName1, .........
+	ObjectName2.columnName2........
+	from tabel objectName1 cross join table2 objectName2;
+	
+create table student1(
+studentId int,
+studentName varchar(50)
+)
+
+create tabel course(
+courseId int,
+courseName varchar(50)
+)
+
+insert into student1 values
+(1,'vipin'),
+(2,'alok'),
+(3,'rajes'),
+(4,'mukesh');
+
+insert into course values
+(101,'python'),
+(102,'Sql'),
+(103,'java');
+
+examples:
+	select s.studentId,s.studentName,c.courseId,c.courseName
+from student1 s cross join course c;
+
+note: cardeson product ke bare me padhe
+
+===========================27/10/2026   by suraj sir online==============================
+very important
+insert with select statement:-
+insert with select statement allow to insert the record into a table using the input from another tabel.
+=> record from one table will be insert into another tabel
+syntax:-
+	first table name=s1;
+	second tabel name=s2;
+	
+	insert into s2 select*from s1; (this is insert recird first table to another table)
+	
+Insert with select statement:-
+select:-
+1-all data.
+
+ex:- select*from emp;
+
+2-coloumn wise show data.
+select name,email from emp.
+
+3-specific coloumn:
+select*from emp where id=101;
+
+	
+
+
+
+-------------------------------------------------
+question: how to set operators is used to multiple select statement in database?
+Set operators:-
+==>to combined two or more than two select statement,that process is called Set Operators.
+
+==>there are some types of set operators.
+	1-union
+	2-union All
+	3-Intersect
+	4-except.....
+Rules:-
+		1-Number of coloumn should be same with in both select statement.
+		2-order of coloumn should be same.
+		3-Data_Type of coloumn must be match.
+
+1-Union:Two combined the result two or more than select statement as a single unit Without Duplicate values.
+
+select*from HYD
+UNION
+select*from lko
+
+2- Union All:Two combined the result two or more than select statement as a single unit with Duplicate values.
+select*from HYD
+UNION ALL
+select * from lko
+3-Intersect:-To return the comman value from the table.
+
+select*from HYD
+intersect
+select*from lko
+
+4-Except:- to return all values from the left hand side table which are not found in the right hand side.
+select*from HYD
+except
+select*from lko
+
+=======================================28/10/2026 online suraj sir==============================================
+TCL(Transaction Control Language):-TCL satnds fro transaction control language.
+it is used to manage all transaction.
+=>it is used to perform some opertaion.
+	1-Insert
+	2-Update
+	3-Delete
+	
+here the above operation used to control the data in the table.
+
+Types of TCL Command:-
+	1-Begin Transaction
+	2-Commit
+	3-Rollback
+	4-SavePoint.....
+	
+=============================
+1-Begin Transaction:-to start the transaction .
+
+		Syntax:-
+			BEGIN TRANSACTION
+				<write transaction>
+============================				
+2-Commit:-To make the transaction is permamently save  by using user.
+Note:Once the operation is commit then we cannot roleback.
+agar commit laga diya to roleback nahi kar sakte.becuse the transaction are save permamently.
+
+		syntax:-
+			BEGIN TRANSACTION
+			<write statement>
+			Commit
+			
+====================================
+3-Rollback:-
+To cancel a transaction.
+
+	syntax:-
+		Begin Transaction
+		Rollback
+Note:-By Default the DML Operation(insert,updated,delete) are autocommit in sql server.
+
+--Note:-By Default the DML Operation(insert,updated,delete) are autocommit in sql server.
+-----------------------------------
+--MAIN TOPIC 1-INSERT WITH BEGIN---
+BEGIN TRANSACTION
+INSERT into Branch values(1021,'IT','Gonda');
+----use select command----
+select*from branch;
+---use rollback----
+BEGIN TRANSACTION
+ROLLBACK
+
+------2-UPDATE WITH BEGIN----------
+BEGIN TRANSACTION 
+UPDATE BRANCH SET Location='NOIDA' WHERE BCODE=1021
+---use rollback--------
+BEGIN TRANSACTION
+ROLLBACK
+
+select*from Branch;
+
+----use of delete commnad------
+BEGIN TRANSACTION
+DELETE FROM Branch WHERE BCODE=1021
+---use rollback--------
+BEGIN TRANSACTION
+ROLLBACK
+
+task1:-
+create a table column
+1-userId,name,mob,email,branch,city,state.gender.qualification,salary,father name,mothername,datetime
+
+1-perform:-
+	insert
+	update
+	delete
+	truncate
+	drop
+------------
+task2-create table and some coloumn here
+id,name,mob,gender,city,email
+2-perform: alter commnad------
+
+	1-alte with add
+	2-alter with drop
+	3-change size or data-types.
+	4-rename coloumn name.
+	
+task3-create a table and some coloumn 
+1-UID,name,salary
+1-seed and increment(1,1).
+2-i want to need seed(100) and increment(6) how we cna find identity
+
+======================29/10/2026 sandeep sir revision====================
+Use of union and union all:-
+-------------------------
+use of union is used to combine the select results of two or more select statement into single result set.
+
+===>it automatcally removes duplicate rows;
+
+create table:
+-------------------
+create tabel Employee1(
+EmpId int,
+EmpName varchar(50)
+)
+second tabel:
+	create table EmployeeHR(
+	EmpId int,
+	EmpName varchar(50)
+	);
+	
+insert into Employee1 values(101,'vipin');
+insert into Employee1 values(102,'rahul');
+insert into Employee1 values(103,'rajan');
+
+insert into EmployeeHR values(103,'rajan');
+insert into EmployeeHR values(104,'vikash');
+insert into EmployeeHR values(105,'ravi');
+
+===========================================================
+Syntax of UNION:
+	select ColumnName,------------etc from TableName1
+	Union
+	Select columnName...........etc
+	
+example:
+	select EmpID,EmpName from Employee1
+	union
+	select EmpId,EmpName from EmployeeHR
+	
+============================================================
+Union ALL:union all combine the result of two or more select statement and all rows including duplicate data.
+
+	syntax of union All:-
+		select*from Table1
+		union all
+		select* from table2
+
+	example:
+		select*from Employee1
+		union all
+		select*from EmployeeHR
+
+note:Ctrl+R se massage pannel hide ho jata hai
+
+------------------------------------------
+TCL:--transaction control language.
+
+1-commit: (save changes data permamently)
+2-Rollback  (all change restore data)
+3- save transaction (transaction save point)
+
+Use of Commit:
+---------------
+syntax: insert into tabelName(columnName,......),
+value (value1,......)
+commit;
+commit to all data save in tabel
+
+-----------------------
+syntax of Rollback:
+	insert into tableName(columnName,.....)
+	value (value1,.....)
+	rollback;
+	
+TCL: stands for transaction control language. it is used to manage trnsaction in a database using command like as Commit and rollback.
+	

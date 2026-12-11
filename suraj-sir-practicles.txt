@@ -1,0 +1,110 @@
+=========================27/10/2026-suraj sir online class---------------
+----------date 27/10/2026-----Topic with select---000
+---step 1 create a database-----
+
+create database insert1
+
+---step2-------create first table
+create table emp1(
+Eid int,
+Ename varchar(50),
+email  varchar(30),
+mob varchar(30),
+city varchar(50)
+);
+---step3 use of select commnad----
+select*from emp1
+----step4--create a new table---
+create table emp2(
+Eid int,
+name varchar(50),
+email varchar(50),
+mob varchar(30),
+city varchar(40),
+);
+--step5--use of insert command
+insert into emp1 values(101,'vipin','v@gmail.com','7946626','lko');
+insert into emp1 values(102,'vipin','v@gmail.com','7946626','lko');
+insert into emp1 values(103,'vipin','v@gmail.com','7946626','lko');
+insert into emp1 values(104,'vipin','v@gmail.com','7946626','lko');
+
+---------step6 use of select commnad-----
+select*from emp1;
+select*from emp2;
+
+----------------------------
+insert into emp2 select*from emp1;
+--------------------------------------------------------------------------
+-------------date 27/10/2026----set operators---
+----step1-----create a database
+create database SETOP;
+
+---step2 -----create a table
+create table HYD(
+Eid int,
+ename varchar(50),
+salary money
+);
+
+----step3 create a second table
+create table lko(
+Eid int,
+ename varchar(40),
+salary money
+);
+
+------step4----use select statement---
+select*from Hyd
+select*from lko
+--------------Use of union-----
+select*from HYD
+UNION
+select*from lko
+--------Rules---------
+---rule1----
+select*from HYD
+UNION
+select Eid,ename from lko;----Error bacuse one table use selct all(*)
+---and second table use some coloumn data show
+---True Command
+select eid,ename,salary from HYD
+union
+select eid,ename,salary from lko
+
+-----Rules2-------
+select eid,ename from HYD
+union
+select ename,eid from lko
+
+---check true command----
+select eid,ename from HYD
+union
+select eid,ename from lko
+----------------------
+-----------UNION ALL-------
+select*from HYD
+UNION ALL
+select * from lko
+---------------------
+------Intersect----------------
+select*from HYD
+intersect
+select*from lko
+
+------Except-----
+select*from HYD
+except
+select*from lko
+
+select*from lko
+except
+select*from HYD
+=============================================28/10/2026 online suraj sir========================================
+
+TCLDemo databse hai practicle me
+
+
+
+
+
+
